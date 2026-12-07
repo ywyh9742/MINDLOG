@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<title>MINDLOG — 思绪有迹</title>
+<style>
+:root{--bg:#050608;--panel:#090c11;--panel2:#101722;--line:#202936;--text:#e9edf4;--muted:#7f8b9d;--blue:#6f9edb;--accent:#6f9edb;--wall-bg:#080b10;--wall-image:none;--wall-brightness:1;--sticker-shadow:1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 0%,#101a2a 0%,#07090d 31%,#040506 72%);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:22px 22px 70px 42px}
+header{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202733;margin-bottom:48px}
+.brand{font-size:18px;letter-spacing:.2em;font-weight:720}
+.brand{color:#ffffff}.brand span{color:#173f70}
+.header-right{display:flex;align-items:center;gap:9px}
+.icon-btn,.nav-btn,.btn{border:1px solid transparent;background:transparent;color:var(--text);border-radius:2px;padding:9px 12px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.icon-btn:hover,.nav-btn:hover,.btn:hover{border-color:#668dbd;background:#172438}
+.nav{display:flex;gap:7px}
+.nav-btn{border-color:transparent;color:var(--muted);padding:8px 13px}
+.nav-btn.active{background:transparent;color:#eaf2ff;border-color:transparent;border-bottom:1px solid #6f9edb}
+.hero{margin:0 0 54px}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:#79a8e2;font-weight:650}
+h1{font-size:clamp(30px,5.4vw,48px);line-height:1.28;letter-spacing:.015em;font-weight:560;margin:12px 0}
+.sub{color:#9aa6b7;margin:0;letter-spacing:.02em;line-height:1.8}
+.composer,.panel{background:linear-gradient(110deg,#090c11,#080a0e);border:0;border-top:1px solid #293343;border-bottom:1px solid #202936;border-radius:2px}
+.composer{padding:24px 16px;margin:0 0 64px}
+textarea{width:100%;min-height:138px;line-height:1.9;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
+textarea::placeholder,input::placeholder{color:#687b91}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #1e2937;padding-top:13px}
+.composer-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],.search,select{background:#080b10;border:0;border-bottom:1px solid #344154;border-radius:0;color:var(--text);padding:9px 4px;outline:none;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:#5b8fc9}
+.primary{background:#102744;color:#e7eef8;border:1px solid #1d3d62;border-radius:2px;padding:9px 16px;font-weight:600}
+.primary:hover{background:#163657;border-color:#31577f}
+.small{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 24px}
+.section-head h2{font-size:17px;margin:0;font-weight:650}
+.tools{display:flex;gap:8px;align-items:center}
+.search{width:min(240px,45vw)}
+.tag-row{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}
+.tag{border:1px solid #263142;background:transparent;color:#9cacc0;border-radius:2px;padding:5px 10px;font-size:12px}
+.tag.active{background:#102039;border-color:#557ca9;color:#e4f0ff}
+.entries{display:grid;gap:0}
+.entry{padding:25px 12px 27px;background:transparent;border:0;border-bottom:1px solid #202733;border-radius:0}
+.entry-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.entry-date{font-size:11px;color:var(--muted)}
+.entry-content{white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0 18px;line-height:1.9}
+.entry-tags{display:flex;gap:6px;flex-wrap:wrap}
+.entry-tag{font-size:11px;color:#8eadd5;background:#101a28;padding:3px 8px;border-radius:2px}
+.entry-actions{display:flex;gap:7px}
+.text-btn{border:0;background:none;color:var(--muted);padding:4px 2px;font-size:12px}
+.text-btn:hover{color:var(--text)}
+.hidden{display:none!important}
+.wall{position:relative;width:calc(100% + max(16px, (100vw - 1180px)/2 + 22px));margin-right:calc(-1 * max(16px, (100vw - 1180px)/2 + 22px));min-height:570px;overflow:hidden;border:0;border-top:1px solid #273140;border-bottom:1px solid #202936;border-radius:2px;background-color:var(--wall-bg);background-image:var(--wall-image);background-size:cover;background-position:center;filter:none}
+.wall:before{content:"";position:absolute;inset:0;background:rgba(5,10,18,calc(1 - var(--wall-brightness)));pointer-events:none;z-index:0}
+.wall-grid{background-image:linear-gradient(#6e8db21b 1px,transparent 1px),linear-gradient(90deg,#6e8db21b 1px,transparent 1px),var(--wall-image);background-size:28px 28px,28px 28px,cover}
+.sticker{position:absolute;z-index:1;width:190px;min-height:125px;padding:14px 15px 13px;border-radius:1px;color:#101b2a;background:#d9e8f8;box-shadow:0 9px 26px rgba(0,0,0,calc(.34 * var(--sticker-shadow)));touch-action:none;cursor:grab;user-select:none;transform-origin:top left;transform:rotate(var(--tilt,0deg)) scale(var(--scale,1))}
+.sticker:active{cursor:grabbing}
+.sticker.blue{background:#b8d4f5}.sticker.cream{background:#eee4ce}.sticker.lilac{background:#d8d0f0}.sticker.mint{background:#c7e5d9}
+.sticker p{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:145px;overflow:hidden}
+.sticker small{font-size:10px;opacity:.65;display:block}
+.sticker .sticker-tag{font-size:10px;opacity:.72;margin-top:7px}
+.wall-loading{position:absolute;z-index:3;inset:0;display:none;place-content:center;justify-items:center;gap:8px;background:#05080dcc;color:#aab8ca;font-size:12px;letter-spacing:.08em;pointer-events:none}.wall.loading .wall-loading{display:grid}.wall-loading .loading-note{font-size:11px;letter-spacing:.02em;color:#77879b}.wall-loading .spinner{width:25px;height:25px;border:2px solid #31445b;border-top-color:#8fb8e8;border-radius:50%;animation:wallspin .8s linear infinite}@keyframes wallspin{to{transform:rotate(360deg)}}.wall-empty{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;color:#9aabc0;pointer-events:none;padding:20px}
+.wall-empty strong{display:block;color:#dce7f5;font-size:16px;margin-bottom:6px}
+.wall-tip{font-size:11px;color:var(--muted);margin-top:10px}
+.wall-fullscreen{position:absolute;z-index:5;right:14px;top:14px;width:38px;height:38px;border:1px solid #7d91aa66;background:#080b10b8;color:#e4edf8;font-size:22px;line-height:1;border-radius:2px;backdrop-filter:blur(8px)}
+.wall-fullscreen:hover{background:#172438;border-color:#6f9edb}
+.wall.is-fullscreen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;z-index:25;border:0;border-radius:0;overflow:hidden}
+.wall.is-fullscreen .wall-fullscreen{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+
+.overlay{position:fixed;inset:0;z-index:30;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px}
+.dialog{width:min(420px,100%);max-height:min(72vh,620px);overflow:auto;background:#090c11;border:1px solid #293546;padding:20px;box-shadow:0 22px 70px #000c}
+.dialog h3{font-size:16px;font-weight:550;margin:0 0 15px}
+.dialog-list{display:grid;gap:0}
+.dialog-item{width:100%;text-align:left;border:0;border-top:1px solid #202936;background:transparent;color:#e3eaf4;padding:13px 2px;font-size:13px}
+.dialog-item:hover{color:#9fc8fa;background:#101722}
+.dialog-actions{display:grid;gap:0}
+.dialog-actions button{padding:13px 2px;text-align:left;border:0;border-top:1px solid #202936;background:transparent;color:#dce6f3;font-size:13px}
+.dialog-actions button.danger{color:#d98e95}
+.dialog-close{display:block;margin:14px 0 0 auto;border:1px solid #293546;background:transparent;color:#9eacbd;padding:7px 13px;font-size:12px}
+.settings-pop{position:fixed;z-index:10;right:max(16px,calc((100vw - 1180px)/2 + 20px));top:76px;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;background:#080b10;border:1px solid #293546;border-radius:4px;box-shadow:0 20px 70px #000c;padding:19px}
+.settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.settings-head h3{margin:0;font-size:16px}
+.setting-label{font-size:12px;color:#a7b7cb;margin:16px 0 9px}
+.materials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.material{border:1px solid #304055;border-radius:9px;background:#172333;color:#dce7f5;padding:0;overflow:hidden;text-align:left}
+.material.active{border:2px solid var(--blue)}
+.swatch{height:58px;background-size:cover}
+.material span:last-child{display:block;font-size:11px;padding:6px 7px}
+.swatch.matte{background-image:linear-gradient(#0005,#0005),url("https://images.unsplash.com/photo-1529753253655-470be9a42781?auto=format&fit=crop&fm=jpg&q=75&w=2200");background-size:cover;background-position:center}
+.swatch.blueprint{background-image:linear-gradient(#0005,#0005),url("https://images.unsplash.com/photo-1757455388470-f800d5bc36a8?auto=format&fit=crop&fm=jpg&q=75&w=2200");background-size:cover;background-position:center}
+.swatch.glass{background-image:linear-gradient(#0005,#0005),url("https://images.unsplash.com/photo-1694381873620-4bf6396eccce?auto=format&fit=crop&fm=jpg&q=75&w=2200");background-size:cover;background-position:center}
+.setting-line{display:flex;justify-content:space-between;align-items:center;color:#d9e4f2;font-size:12px;margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.toggle{display:flex;align-items:center;gap:8px;color:#d5e0ed;font-size:12px}
+.toggle input{accent-color:var(--blue)}
+.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.author-link{display:inline-block;color:#8498b2;text-decoration:none;border-bottom:1px solid #344154;padding-bottom:3px}.author-link:hover{color:#c5d8ef}
+.footer{margin-top:76px;padding-top:12px;border:0;color:#59677a;font-size:10px;letter-spacing:0;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#dceaff;color:#14243a;padding:9px 14px;border-radius:9px;font-size:12px;box-shadow:0 8px 30px #0005;z-index:20}
+@media(max-width:650px){.app{padding:16px 16px 58px 30px}header{margin-bottom:38px}.brand{font-size:16px}.nav-btn{padding:7px 9px;font-size:12px}.icon-btn{width:36px;height:36px}.hero{margin-bottom:42px}.wall{min-height:65vh}.sticker{width:160px;min-height:115px}.search{width:135px}.section-head{align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}.composer{padding:20px 14px;margin-bottom:54px}textarea{min-height:125px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">MIND<span>LOG</span>.</div>
+  <div class="header-right">
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">记录</button>
+      <button class="nav-btn" data-view="timeline">时间线</button>
+      <button class="nav-btn" data-view="wall">贴纸墙</button>
+    </nav>
+    <button class="icon-btn" id="settingsBtn" aria-label="外观设置" title="外观设置">☷</button>
+  </div>
+</header>
+
+<section id="homeView">
+  <div class="hero"><div class="eyebrow">PERSONAL NOTES</div><h1>让思绪，有迹可循。</h1><p class="sub">有些念头尚未成形，也值得被郑重收存。</p></div>
+  <div class="composer">
+    <textarea id="thoughtInput" placeholder="写下你的想法……"></textarea>
+    <div class="composer-bottom">
+      <div class="composer-tools"><input id="tagInput" type="text" placeholder="添加标签（可不填）" style="width:min(280px,58vw)"><span class="small"></span></div>
+      <button class="primary" id="saveBtn">保存记录</button>
+    </div>
+  </div>
+  <div class="section-head"><h2>最近记录</h2><div class="tools"><input class="search" id="homeSearch" type="text" placeholder="搜索记录…"></div></div>
+  <div class="tag-row" id="homeTags"></div>
+  <div class="entries" id="homeEntries"></div>
+</section>
+
+<section id="timelineView" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">YOUR TIMELINE</div><h2>时间线</h2></div><input class="search" id="timelineSearch" type="text" placeholder="搜索记录…"></div>
+  <div class="tag-row" id="timelineTags"></div>
+  <div class="entries" id="timelineEntries"></div>
+</section>
+
+<section id="wallView" class="hidden">
+  <div class="section-head"><div><div class="eyebrow">YOUR STICKER WALL</div><h2>贴纸墙</h2><div class="wall-tip">把记录放到墙上，自由移动和排列。</div></div><div class="tools"><button class="btn" id="addStickerBtn">＋ 添加贴纸</button></div></div>
+  <div class="wall" id="wall"><div class="wall-loading" id="wallLoading"><span class="spinner"></span><span id="wallLoadingText">正在加载材质…</span><span class="loading-note" id="wallLoadingNote">首次加载可能缓慢</span></div><div class="wall-empty" id="wallEmpty"><div><strong>这里还没有贴纸</strong>先添加一条记录，再把它贴到墙上。</div></div><button class="wall-fullscreen" id="wallFullscreen" type="button" aria-label="全屏贴纸墙" title="全屏贴纸墙">⛶</button></div>
+</section>
+<div class="footer">数据仅保存在当前设备，不会上传。</div>
+<div class="overlay hidden" id="stickerManageOverlay"><div class="dialog"><h3>贴纸管理</h3><div class="dialog-actions"><button id="stickerZoomIn">放大贴纸 ＋</button><button id="stickerZoomOut">缩小贴纸 −</button><button id="manageEdit">更改内容</button><button id="manageRemove">从贴纸墙移除</button><button class="danger" id="manageDelete">删除这条记录</button></div><button class="dialog-close" data-close-dialog>取消</button></div></div>
+<div class="overlay hidden" id="stickerPickerOverlay"><div class="dialog"><h3>选择一条记录</h3><div class="dialog-list" id="stickerPickerList"></div><button class="dialog-close" data-close-dialog>关闭</button></div></div>
+</div>
+
+<div class="settings-pop hidden" id="settingsPanel">
+  <div class="settings-head"><h3>设置</h3><button class="icon-btn" id="closeSettings" style="width:30px;height:30px">×</button></div>
+  <div class="setting-label">语言 / Language</div>
+  <select id="languageSelect" aria-label="Language" style="width:100%;margin-bottom:14px"><option value="zh">中文</option><option value="en">English</option></select>
+  <div class="setting-label">贴纸墙背景材质</div>
+  <div class="materials" id="materials">
+    <button class="material active" data-material="matte"><span class="swatch matte"></span><span>黑色混凝土</span></button>
+    <button class="material" data-material="blueprint"><span class="swatch blueprint"></span><span>深色金属网</span></button>
+    <button class="material" data-material="glass"><span class="swatch glass"></span><span>黑色大理石</span></button>
+  </div>
+  <div class="setting-line"><span>背景亮度</span><span id="brightnessValue">100%</span></div>
+  <input type="range" id="brightness" min="35" max="100" value="100">
+  <div class="setting-line"><label class="toggle"><input type="checkbox" id="gridToggle"> 显示网格</label><label class="toggle"><input type="checkbox" id="shadowToggle" checked> 显示阴影</label></div>
+  <div class="setting-label">数据备份</div>
+  <div class="settings-actions">
+    <button class="btn" id="exportBtn">导出备份</button>
+    <button class="btn" id="importBtn">导入备份</button>
+    <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+  </div>
+  <p class="small">记录只保存在当前浏览器。建议定期导出备份；清除浏览器数据或更换设备可能导致记录丢失。</p>
+  <div class="setting-label" style="margin-top:20px">关于</div>
+  <a class="small author-link" href="https://ywyh9742.github.io/" target="_blank" rel="noopener noreferrer">关于作者 ↗</a>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const DB_NAME='mindlog-local-v1', STORE='thoughts';
+let db=null, thoughts=[], activeTag='', currentView='home', editId=null, selectedMaterial='matte';
+const $=id=>document.getElementById(id);
+const materialStyles={
+ matte:{color:'#080b10',url:'https://images.unsplash.com/photo-1529753253655-470be9a42781?auto=format&fit=crop&fm=jpg&q=75&w=2200',image:'linear-gradient(rgba(3,6,10,.34),rgba(3,6,10,.34)),url(\"https://images.unsplash.com/photo-1529753253655-470be9a42781?auto=format&fit=crop&fm=jpg&q=75&w=2200\")',size:'cover'},
+ blueprint:{color:'#080b10',url:'https://images.unsplash.com/photo-1757455388470-f800d5bc36a8?auto=format&fit=crop&fm=jpg&q=75&w=2200',image:'linear-gradient(rgba(3,6,10,.38),rgba(3,6,10,.38)),url(\"https://images.unsplash.com/photo-1757455388470-f800d5bc36a8?auto=format&fit=crop&fm=jpg&q=75&w=2200\")',size:'cover'},
+ glass:{color:'#080b10',url:'https://images.unsplash.com/photo-1694381873620-4bf6396eccce?auto=format&fit=crop&fm=jpg&q=75&w=2200',image:'linear-gradient(rgba(3,6,10,.38),rgba(3,6,10,.38)),url(\"https://images.unsplash.com/photo-1694381873620-4bf6396eccce?auto=format&fit=crop&fm=jpg&q=75&w=2200\")',size:'cover'}
+};
+let currentLanguage=localStorage.getItem('mindlog-language')||'zh';
+const translations={
+ '记录':'Notes','时间线':'Timeline','贴纸墙':'Sticker Wall','外观设置':'Appearance settings','让思绪，有迹可循。':'Keep your thoughts in view.','有些念头尚未成形，也值得被郑重收存。':'Even unfinished thoughts are worth keeping.','写下你的想法……':'Write down your thoughts…','添加标签（可不填）':'Add tags (optional)','保存记录':'Save note','最近记录':'Recent notes','搜索记录…':'Search notes…','把记录放到墙上，自由移动和排列。':'Pin notes to the wall and arrange them freely.','＋ 添加贴纸':'+ Add a note','这里还没有贴纸':'No notes on the wall yet','先添加一条记录，再把它贴到墙上。':'Add a note first, then pin it here.','数据仅保存在当前设备，不会上传。':'Your data stays on this device. Nothing is uploaded.','贴纸管理':'Sticker options','更改内容':'Edit note','从贴纸墙移除':'Remove from wall','删除这条记录':'Delete note','取消':'Cancel','选择一条记录':'Choose a note','关闭':'Close','设置':'Settings','正在加载材质…':'Loading texture…','首次加载可能缓慢':'The first load may take a little longer.','材质加载失败，请检查网络':'Texture failed to load. Check your connection.','语言 / Language':'Language','贴纸墙背景材质':'Wall texture','背景亮度':'Brightness','显示网格':'Show grid','显示阴影':'Show shadows','数据备份':'Backup','导出备份':'Export backup','导入备份':'Import backup','记录只保存在当前浏览器。建议定期导出备份；清除浏览器数据或更换设备可能导致记录丢失。':'Notes are stored in this browser only. Export backups regularly. Clearing browser data or changing devices may cause data loss.','关于':'About','关于作者 ↗':'About the author ↗','编辑':'Edit','贴到墙上':'Pin to wall','删除':'Delete','修订':'Edited','清除筛选 ×':'Clear filter ×','暂无记录。写下第一条内容吧。':'No notes yet. Write your first one.','请输入内容':'Please enter some text','保存成功':'Saved','保存更改':'Save changes','已添加到贴纸墙':'Added to wall','所有记录都已贴到墙上':'All notes are already on the wall','请先添加一条记录':'Add a note first','确定删除这条记录吗？':'Delete this note?','已从贴纸墙移除':'Removed from wall','备份文件已生成':'Backup created','导入完成':'Import complete','文件格式不正确，无法导入':'Invalid file format','PERSONAL NOTES':'PERSONAL NOTES','YOUR TIMELINE':'YOUR TIMELINE','YOUR STICKER WALL':'YOUR STICKER WALL','黑色混凝土':'Black concrete','深色金属网':'Dark metal mesh','混凝土墙面':'Concrete wall','金属表面':'Metal surface','磨砂玻璃':'Frosted glass','黑色大理石':'Black marble','放大贴纸 ＋':'Enlarge sticker +','缩小贴纸 −':'Shrink sticker −','全屏贴纸墙':'Fullscreen sticker wall','退出全屏':'Exit fullscreen'
+};
+function translateText(text){return currentLanguage==='en'?(translations[text]||text):text}
+function translatePage(){$('wallFullscreen').title=translateText($('wall').classList.contains('is-fullscreen')?'退出全屏':'全屏贴纸墙');$('wallFullscreen').setAttribute('aria-label',$('wallFullscreen').title);
+ document.documentElement.lang=currentLanguage==='en'?'en':'zh-CN';
+ document.querySelectorAll('body *').forEach(el=>{
+  if(el.children.length===0 && !['SCRIPT','STYLE'].includes(el.tagName)){
+   if(!el.hasAttribute('data-zh-original'))el.setAttribute('data-zh-original',el.textContent);
+   const raw=el.getAttribute('data-zh-original'),trimmed=raw.trim();
+   if(trimmed)el.textContent=raw.replace(trimmed,translateText(trimmed));
+  }
+  ['placeholder','title','aria-label'].forEach(attr=>{
+   if(el.hasAttribute(attr)){
+    const key='data-zh-'+attr;
+    if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(attr));
+    const original=el.getAttribute(key);
+    el.setAttribute(attr,translateText(original));
+   }
+  });
+ });
+ const lang=$('languageSelect');if(lang)lang.value=currentLanguage;
+}
+function setLanguage(lang){currentLanguage=lang;localStorage.setItem('mindlog-language',lang);translatePage();renderAll()}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){resolve(null);return}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('created','createdAt')}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+async function load(){if(db){thoughts=await new Promise((res,rej)=>{const r=tx().getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}else{try{thoughts=JSON.parse(localStorage.getItem('mindlog-fallback')||'[]')}catch{thoughts=[]}}thoughts.sort((a,b)=>b.createdAt-a.createdAt)}
+async function persist(item){const i=thoughts.findIndex(x=>x.id===item.id);if(i>=0)thoughts[i]=item;else thoughts.unshift(item);if(db)await new Promise((res,rej)=>{const r=tx('readwrite').put(item);r.onsuccess=res;r.onerror=()=>rej(r.error)});else localStorage.setItem('mindlog-fallback',JSON.stringify(thoughts));renderAll()}
+async function removeThought(id){thoughts=thoughts.filter(x=>x.id!==id);if(db)await new Promise(res=>{const r=tx('readwrite').delete(id);r.onsuccess=res});else localStorage.setItem('mindlog-fallback',JSON.stringify(thoughts));renderAll()}
+function toast(msg){$('toast').textContent=translateText(msg);$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(t){return new Intl.DateTimeFormat(currentLanguage==='en'?'en-CA':'zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(t))}
+function allTags(){return [...new Set(thoughts.flatMap(t=>t.tags||[]))].sort()}
+function matches(t,q){return (!activeTag||(t.tags||[]).includes(activeTag))&&(!q||(t.content+' '+(t.tags||[]).join(' ')).toLowerCase().includes(q.toLowerCase()))}
+function entryHTML(t){return `<article class="entry"><div class="entry-top"><span class="entry-date">${dateText(t.createdAt)}${t.updatedAt&&t.updatedAt!==t.createdAt?' · 修订':''}</span><div class="entry-actions"><button class="text-btn" data-edit="${t.id}">编辑</button><button class="text-btn" data-sticker="${t.id}">贴到墙上</button><button class="text-btn" data-delete="${t.id}">删除</button></div></div><div class="entry-content">${escapeHTML(t.content)}</div><div class="entry-tags">${(t.tags||[]).map(x=>`<span class="entry-tag"># ${escapeHTML(x)}</span>`).join('')}</div></article>`}
+function renderTags(target){const el=$(target);el.innerHTML=allTags().map(tag=>`<button class="tag ${activeTag===tag?'active':''}" data-tag="${escapeHTML(tag)}"># ${escapeHTML(tag)}</button>`).join('')+(activeTag?'<button class="tag" data-tag="">清除筛选 ×</button>':'')}
+function renderList(target,query=''){const list=thoughts.filter(t=>matches(t,query));$(target).innerHTML=list.length?list.map(entryHTML).join(''):'<div class="small" style="padding:25px 4px">暂无记录。写下第一条内容吧。</div>';translatePage()}
+function renderAll(){renderTags('homeTags');renderTags('timelineTags');renderList('homeEntries',$('homeSearch').value);renderList('timelineEntries',$('timelineSearch').value);renderWall();translatePage()}
+function showView(v){currentView=v;['home','timeline','wall'].forEach(x=>$(x+'View').classList.toggle('hidden',x!==v));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='wall')renderWall()}
+function resetComposer(){$('thoughtInput').value='';$('tagInput').value='';editId=null;$('saveBtn').textContent=translateText('保存记录')}
+async function saveThought(){const content=$('thoughtInput').value.trim();if(!content){toast('请输入内容');return}const now=Date.now(),old=thoughts.find(x=>x.id===editId);const item={id:editId||crypto.randomUUID(),content,tags:$('tagInput').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),createdAt:old?.createdAt||now,updatedAt:old?now:now,sticker:old?.sticker||null};await persist(item);resetComposer();toast('保存成功')}
+function editThought(id){const t=thoughts.find(x=>x.id===id);if(!t)return;editId=id;$('thoughtInput').value=t.content;$('tagInput').value=(t.tags||[]).join(', ');showView('home');$('thoughtInput').focus();$('saveBtn').textContent=translateText('保存更改');window.scrollTo({top:0,behavior:'smooth'})}
+function renderWall(){const wall=$('wall');wall.querySelectorAll('.sticker').forEach(n=>n.remove());const items=thoughts.filter(t=>t.sticker);$('wallEmpty').classList.toggle('hidden',items.length>0);items.forEach(t=>{const s=document.createElement('div');s.className='sticker '+(t.sticker.color||'');s.dataset.id=t.id;s.style.left=t.sticker.x+'px';s.style.top=t.sticker.y+'px';s.style.setProperty('--tilt',(t.sticker.tilt||0)+'deg');s.style.setProperty('--scale',Math.max(.6,Math.min(1.8,Number(t.sticker.scale)||1)));s.innerHTML=`<p>${escapeHTML(t.content)}</p><small>${dateText(t.createdAt)}</small>${t.tags?.length?`<div class="sticker-tag"># ${escapeHTML(t.tags.join(' · '))}</div>`:''}`;wall.appendChild(s);makeDraggable(s)})}
+let managedStickerId=null;
+function openStickerManager(id){managedStickerId=id;$('stickerManageOverlay').classList.remove('hidden')}
+function closeDialogs(){$('stickerManageOverlay').classList.add('hidden');$('stickerPickerOverlay').classList.add('hidden')}
+function openStickerPicker(){const list=$('stickerPickerList');list.innerHTML='';const candidates=thoughts.filter(t=>!t.sticker);if(!candidates.length){toast(thoughts.length?'所有记录都已贴到墙上':'请先添加一条记录');return}candidates.forEach(t=>{const b=document.createElement('button');b.className='dialog-item';b.textContent=t.content.length>90?t.content.slice(0,90)+'…':t.content;b.dataset.pickSticker=t.id;list.appendChild(b)});$('stickerPickerOverlay').classList.remove('hidden')}
+async function addSticker(id){const t=thoughts.find(x=>x.id===id);if(!t)return;const wall=$('wall'),n=wall.querySelectorAll('.sticker').length;t.sticker={x:24+(n%3)*205,y:24+Math.floor(n/3)*155,color:['','blue','cream','lilac','mint'][n%5],tilt:(n%3-1)*1.1,scale:1};await persist(t);showView('wall');toast('已添加到贴纸墙')}
+function makeDraggable(el){let startX,startY,origX,origY,drag=false,moved=false,longPressTimer=null,longPressed=false;const clearLong=()=>{if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}};const down=e=>{if(e.button!==undefined&&e.button!==0)return;drag=true;moved=false;longPressed=false;startX=e.clientX;startY=e.clientY;origX=parseFloat(el.style.left)||0;origY=parseFloat(el.style.top)||0;el.setPointerCapture(e.pointerId);clearLong();longPressTimer=setTimeout(()=>{if(drag&&!moved){longPressed=true;drag=false;openStickerManager(el.dataset.id)}},560)};const move=e=>{if(!drag)return;if(Math.abs(e.clientX-startX)>8||Math.abs(e.clientY-startY)>8){moved=true;clearLong()}if(!moved)return;const rect=$('wall').getBoundingClientRect();let x=origX+e.clientX-startX,y=origY+e.clientY-startY;const scale=Number(getComputedStyle(el).getPropertyValue('--scale'))||1;x=Math.max(0,Math.min(x,rect.width-el.offsetWidth*scale));y=Math.max(0,Math.min(y,Math.max(0,rect.height-el.offsetHeight*scale)));el.style.left=x+'px';el.style.top=y+'px'};const up=async e=>{clearLong();if(!drag)return;drag=false;if(!moved)return;const t=thoughts.find(x=>x.id===el.dataset.id);if(t){t.sticker.x=parseFloat(el.style.left)||0;t.sticker.y=parseFloat(el.style.top)||0;await persist(t)}};el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault())}
+function loadWallTexture(url){const wall=$('wall'),label=$('wallLoadingText');wall.dataset.textureUrl=url;wall.classList.add('loading');label.textContent=translateText('正在加载材质…');$('wallLoadingNote').textContent=translateText('首次加载可能缓慢');const img=new Image();img.onload=()=>{if(wall.dataset.textureUrl===url)wall.classList.remove('loading')};img.onerror=()=>{if(wall.dataset.textureUrl===url){wall.classList.remove('loading');toast(translateText('材质加载失败，请检查网络'))}};img.src=url}
+function applyMaterial(name){if(!materialStyles[name])name='matte';selectedMaterial=name;const m=materialStyles[name];document.documentElement.style.setProperty('--wall-bg',m.color);document.documentElement.style.setProperty('--wall-image',m.image);$('wall').style.backgroundSize=m.size;loadWallTexture(m.url);document.querySelectorAll('.material').forEach(b=>b.classList.toggle('active',b.dataset.material===name));localStorage.setItem('mindlog-material',name)}
+function applyBrightness(v){document.documentElement.style.setProperty('--wall-brightness',v/100);$('brightnessValue').textContent=v+'%';localStorage.setItem('mindlog-brightness',v)}
+function exportData(){const data={app:'MINDLOG',version:1,exportedAt:new Date().toISOString(),thoughts,settings:{material:selectedMaterial,brightness:$('brightness').value,grid:$('gridToggle').checked,shadow:$('shadowToggle').checked}};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mindlog-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('备份文件已生成')}
+async function importData(file){try{const data=JSON.parse(await file.text());if(!Array.isArray(data.thoughts))throw Error();for(const t of data.thoughts){if(t.id&&typeof t.content==='string')await persist(t)}if(data.settings){if(data.settings.material)applyMaterial(data.settings.material);if(data.settings.brightness)applyBrightness(data.settings.brightness);$('gridToggle').checked=!!data.settings.grid;$('wall').classList.toggle('wall-grid',$('gridToggle').checked);$('shadowToggle').checked=data.settings.shadow!==false;document.documentElement.style.setProperty('--sticker-shadow',$('shadowToggle').checked?1:0)}await load();renderAll();toast('导入完成')}catch{toast('文件格式不正确，无法导入')}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.view)showView(b.dataset.view);if(b.dataset.tag!==undefined){activeTag=b.dataset.tag;renderAll()}if(b.dataset.edit)editThought(b.dataset.edit);if(b.dataset.sticker)addSticker(b.dataset.sticker);if(b.dataset.delete&&confirm(translateText('确定删除这条记录吗？')))removeThought(b.dataset.delete)});
+$('saveBtn').addEventListener('click',saveThought);$('thoughtInput').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')saveThought()});
+$('homeSearch').addEventListener('input',()=>renderList('homeEntries',$('homeSearch').value));$('timelineSearch').addEventListener('input',()=>renderList('timelineEntries',$('timelineSearch').value));
+$('languageSelect').value=currentLanguage;$('languageSelect').onchange=e=>setLanguage(e.target.value);$('settingsBtn').onclick=()=>$('settingsPanel').classList.toggle('hidden');$('closeSettings').onclick=()=>$('settingsPanel').classList.add('hidden');
+$('materials').addEventListener('click',e=>{const b=e.target.closest('[data-material]');if(b)applyMaterial(b.dataset.material)});
+$('brightness').addEventListener('input',e=>applyBrightness(e.target.value));
+$('gridToggle').onchange=e=>{$('wall').classList.toggle('wall-grid',e.target.checked);localStorage.setItem('mindlog-grid',e.target.checked)};
+$('shadowToggle').onchange=e=>{document.documentElement.style.setProperty('--sticker-shadow',e.target.checked?1:0);localStorage.setItem('mindlog-shadow',e.target.checked)};
+$('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+$('addStickerBtn').onclick=openStickerPicker;
+function changeStickerScale(delta){const t=thoughts.find(x=>x.id===managedStickerId);if(!t||!t.sticker)return;t.sticker.scale=Math.max(.6,Math.min(1.8,Math.round(((Number(t.sticker.scale)||1)+delta)*10)/10));persist(t).then(()=>renderWall());}
+$('stickerZoomIn').onclick=()=>changeStickerScale(.1);
+$('stickerZoomOut').onclick=()=>changeStickerScale(-.1);
+function toggleWallFullscreen(){const wall=$('wall'),active=wall.classList.toggle('is-fullscreen');$('wallFullscreen').textContent=active?'⤡':'⛶';$('wallFullscreen').title=active?translateText('退出全屏'):translateText('全屏贴纸墙');$('wallFullscreen').setAttribute('aria-label',$('wallFullscreen').title);}
+$('wallFullscreen').onclick=toggleWallFullscreen;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('wall').classList.contains('is-fullscreen'))toggleWallFullscreen()});
+$('stickerPickerList').addEventListener('click',e=>{const b=e.target.closest('[data-pick-sticker]');if(!b)return;closeDialogs();addSticker(b.dataset.pickSticker)});
+$('manageEdit').onclick=()=>{const id=managedStickerId;closeDialogs();if(id)editThought(id)};
+$('manageRemove').onclick=async()=>{const t=thoughts.find(x=>x.id===managedStickerId);if(t){t.sticker=null;await persist(t);closeDialogs();toast('已从贴纸墙移除')}};
+$('manageDelete').onclick=()=>{const id=managedStickerId;closeDialogs();if(id&&confirm(translateText('确定删除这条记录吗？')))removeThought(id)};
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.onclick=closeDialogs);
+['stickerManageOverlay','stickerPickerOverlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeDialogs()}));
+document.addEventListener('click',e=>{if(!$('settingsPanel').contains(e.target)&&!$('settingsBtn').contains(e.target))$('settingsPanel').classList.add('hidden')});
+(async()=>{try{db=await openDB()}catch{db=null}await load();const m=localStorage.getItem('mindlog-material')||'matte';applyMaterial(m);const br=localStorage.getItem('mindlog-brightness')||100;$('brightness').value=br;applyBrightness(br);$('gridToggle').checked=localStorage.getItem('mindlog-grid')==='true';$('wall').classList.toggle('wall-grid',$('gridToggle').checked);$('shadowToggle').checked=localStorage.getItem('mindlog-shadow')!=='false';document.documentElement.style.setProperty('--sticker-shadow',$('shadowToggle').checked?1:0);renderAll();translatePage()})();
+</script>
+</body>
+</html>
